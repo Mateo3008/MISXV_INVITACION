@@ -9,17 +9,16 @@
 
   <!-- ============================================================
        OPEN GRAPH (vista previa cuando envíes el enlace por WhatsApp)
-       Usa la foto 10.jpeg del repositorio.
-       El "?v=2" al final obliga a WhatsApp a descargar la imagen de nuevo
-       en lugar de usar la que tenía guardada. Si vuelves a cambiar la foto,
-       cambia también el número (?v=3, ?v=4...) en og:image y og:image:secure_url.
+       Usa la foto 12.jpeg. Deja UNA sola línea og:image (si hay dos,
+       WhatsApp puede tomar la otra). Si cambias la foto, sube el número
+       de ?v=3 (a ?v=4, ?v=5...) para que WhatsApp no use la anterior.
        ============================================================ -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Mis 15 Años — Melanie Barrios Royet" />
   <meta property="og:description" content="Estás invitado · 21 de diciembre de 2026 · 5:00 PM · Casa Grande - Caracolí" />
   <meta property="og:url" content="https://mateo3008.github.io/invitacion/" />
-  <meta property="og:image" content="https://mateo3008.github.io/invitacion/assets/fotos/10.jpeg?v=2" />
-  <meta property="og:image:secure_url" content="https://mateo3008.github.io/invitacion/assets/fotos/10.jpeg?v=2" />
+  <meta property="og:image" content="https://mateo3008.github.io/invitacion/assets/fotos/12.jpeg?v=3" />
+  <meta property="og:image:secure_url" content="https://mateo3008.github.io/invitacion/assets/fotos/12.jpeg?v=3" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="Melanie Barrios Royet — Mis 15 años" />
   <meta property="og:locale" content="es_CO" />
@@ -64,7 +63,7 @@
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
     }
-    body.bloqueado { overflow: hidden; }   /* Mientras la pantalla de apertura está visible */
+    body.bloqueado { overflow: hidden; }
     img { display: block; max-width: 100%; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 
@@ -86,10 +85,6 @@
     .cabecera { text-align: center; margin-bottom: 30px; }
     .cabecera p { color: var(--texto-sec); margin-top: 8px; font-size: .95rem; }
 
-    /* ============================================================
-       ANIMACIONES DE APARICIÓN AL HACER SCROLL
-       data-anim="subir" | "zoom" | "izq" | "der"  ·  data-retraso en ms
-       ============================================================ */
     [data-anim] { opacity: 0; transition: opacity .9s var(--curva), transform .9s var(--curva); }
     [data-anim="subir"] { transform: translateY(40px); }
     [data-anim="zoom"]  { transform: scale(.85); }
@@ -97,17 +92,11 @@
     [data-anim="der"]   { transform: translateX(50px); }
     [data-anim].visible { opacity: 1; transform: none; }
 
-    /* Barra de progreso de lectura (arriba) */
     .progreso-scroll {
       position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 50;
       background: linear-gradient(90deg, var(--salvia), var(--oliva-profundo));
     }
 
-    /* ============================================================
-       PANTALLA DE APERTURA (automática, ~2,5 s)
-       Un anillo con la "M" se dibuja solo y luego la pantalla
-       se abre en círculo desde el centro, revelando la invitación.
-       ============================================================ */
     @keyframes girar { to { transform: rotate(360deg) } }
 
     .apertura {
@@ -115,7 +104,6 @@
       background: radial-gradient(circle at 50% 45%, #56704a 0%, var(--oliva-profundo) 70%);
       clip-path: circle(150% at 50% 50%);
     }
-    /* Se abre en círculo hacia el centro */
     .apertura.fin { animation: abrir-circulo 1s cubic-bezier(.7,0,.3,1) forwards; }
     @keyframes abrir-circulo { to { clip-path: circle(0% at 50% 50%); } }
     .apertura.oculta { display: none; }
@@ -145,9 +133,6 @@
       opacity: 0; animation: aparecer-m .8s ease 1.2s forwards;
     }
 
-    /* ============================================================
-       HOJAS QUE CAEN (decoración de fondo)
-       ============================================================ */
     .hojas { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
     .hoja {
       position: absolute; top: -40px; color: var(--oliva); opacity: .55;
@@ -157,7 +142,6 @@
     @keyframes caer { to { transform: translateY(115vh); } }
     @keyframes balanceo { from { transform: translateX(-25px) rotate(-35deg); } to { transform: translateX(25px) rotate(35deg); } }
 
-    /* Destellos al tocar la pantalla */
     .chispa {
       position: fixed; width: 8px; height: 8px; pointer-events: none; z-index: 60;
       background: var(--oliva); border-radius: 50%;
@@ -165,9 +149,6 @@
     }
     @keyframes chispa { to { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; } }
 
-    /* ============================================================
-       1. HERO / PORTADA
-       ============================================================ */
     .hero {
       position: relative; min-height: 100svh;
       display: flex; align-items: center; justify-content: center;
@@ -189,7 +170,6 @@
     .burbuja.b4 { width: 26px; height: 26px; bottom: 24%; right: 14%; opacity: .35; }
     @keyframes flotar { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-22px) } }
 
-    /* Anillo giratorio detrás del "15" */
     .anillo {
       position: absolute; top: 50%; left: 50%; width: 280px; height: 280px; margin: -230px 0 0 -140px;
       border-radius: 50%; border: 1.5px dashed rgba(133,160,107,.45);
@@ -223,7 +203,6 @@
     @keyframes brillo { from { background-position: 100% 0 } to { background-position: -150% 0 } }
     .mis15 small { display: block; font-size: .26em; letter-spacing: .5em; font-weight: 600; margin-top: 6px; padding-left: .5em; }
 
-    /* Nombre escrito letra por letra */
     .nombre {
       font-family: var(--f-script); font-weight: 400;
       font-size: clamp(3rem, 15vw, 4rem); color: var(--oliva-profundo);
@@ -234,7 +213,6 @@
     @keyframes letra { to { opacity: 1; transform: none; } }
     .apellidos { font-size: .85rem; letter-spacing: .3em; text-transform: uppercase; color: var(--texto-sec); font-weight: 500; }
 
-    /* ---------- Bloque de fecha elegante (reemplaza los recuadros) ---------- */
     .fecha-hero {
       display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
       max-width: 340px; margin: 30px auto 14px; color: var(--oliva-profundo);
@@ -254,7 +232,6 @@
     .detalle-hero div { display: inline-flex; align-items: center; gap: 8px; }
     .detalle-hero svg { width: 16px; height: 16px; color: var(--oliva); }
 
-    /* Distintivo "Lluvia de sobres" en la portada */
     .detalle-hero .sobres {
       position: relative; overflow: hidden; margin-top: 12px;
       gap: 10px; padding: 9px 20px 9px 14px; border-radius: 999px;
@@ -270,7 +247,6 @@
       60% { transform: translateY(-2px) rotate(-3deg); }
       80% { transform: translateY(0) rotate(0); }
     }
-    /* Destello que cruza el distintivo */
     .detalle-hero .sobres::after {
       content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
       background: linear-gradient(100deg, transparent, rgba(255,255,255,.28), transparent);
@@ -305,13 +281,9 @@
     }
     @keyframes rueda { 0% { opacity: 1; transform: translateY(0) } 100% { opacity: 0; transform: translateY(12px) } }
 
-    /* Separador ondulado entre secciones */
     .onda-sep { position: absolute; left: 0; right: 0; width: 100%; height: 40px; z-index: 2; }
     .onda-sep.arriba { top: -39px; }
 
-    /* ============================================================
-       2. MENSAJE DE VOZ
-       ============================================================ */
     .voz { background: var(--blanco); }
     .reproductor {
       position: relative; overflow: hidden;
@@ -362,9 +334,6 @@
     .tiempos { display: flex; justify-content: space-between; font-size: .78rem; margin-top: 8px; opacity: .9; position: relative; z-index: 1; }
     .rep-error { font-size: .8rem; margin-top: 12px; background: rgba(255,255,255,.15); padding: 8px 12px; border-radius: 10px; display: none; position: relative; z-index: 1; }
 
-    /* ============================================================
-       3. CARRUSEL DE FOTOS
-       ============================================================ */
     .carrusel {
       position: relative; border-radius: var(--radio); overflow: hidden;
       background: var(--superficie); box-shadow: 0 20px 45px rgba(63,79,53,.22);
@@ -381,7 +350,7 @@
       position: relative; width: 100%; height: 100%; object-fit: cover; pointer-events: none;
       transform: scale(1.12); transition: transform 6s ease-out;
     }
-    .slide.activa img { transform: scale(1); }           /* Efecto zoom suave (Ken Burns) */
+    .slide.activa img { transform: scale(1); }
     .slide.horizontal img { object-fit: contain; transform: none; }
     .slide .sin-foto {
       position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
@@ -406,7 +375,6 @@
     .flecha:active { transform: translateY(-50%) scale(.88); }
     .flecha svg { width: 20px; height: 20px; }
     .flecha.izq { left: 12px; } .flecha.der { right: 12px; }
-    /* Barra de tiempo del cambio automático */
     .tiempo-slide { position: absolute; top: 0; left: 0; height: 3px; background: var(--salvia); z-index: 3; width: 0; }
     .tiempo-slide.corre { animation: llenar linear forwards; }
     @keyframes llenar { to { width: 100%; } }
@@ -417,9 +385,6 @@
     }
     .puntos button.activo { width: 28px; background: var(--oliva-profundo); }
 
-    /* ============================================================
-       4. CUÁNDO Y DÓNDE (calendario + hora + lugar)
-       ============================================================ */
     .lugar { background: var(--blanco); }
     .calendario {
       background: var(--fondo); border: 1px solid var(--superficie);
@@ -464,22 +429,16 @@
     .info strong { display: block; font-family: var(--f-titulo); font-size: 1.35rem; line-height: 1.2; margin-top: 2px; }
     .info .sub { font-size: .78rem; opacity: .8; }
 
-    /* Íconos de línea animados (se "dibujan" al aparecer) */
     .ico-linea { width: 40px; height: 40px; position: relative; z-index: 1; }
     .ico-linea * { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
                    stroke-dasharray: 80; stroke-dashoffset: 80; }
     .visible .ico-linea * { animation: dibujar 1.6s ease forwards; }
     @keyframes dibujar { to { stroke-dashoffset: 0; } }
-    /* Manecilla del reloj girando */
     .manecilla { transform-origin: 20px 20px; }
     .visible .manecilla { animation: dibujar 1.6s ease forwards, girar 6s linear 1.6s infinite; }
-    /* Pin de ubicación rebotando */
     .visible .ico-pin { animation: rebotar-pin 2s ease-in-out 1.6s infinite; }
     @keyframes rebotar-pin { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
 
-    /* ============================================================
-       5. PIE DE PÁGINA
-       ============================================================ */
     footer {
       background: var(--oliva-profundo); color: var(--blanco); text-align: center;
       padding: 80px 0 44px; position: relative; overflow: hidden;
@@ -508,7 +467,6 @@
 
   <div class="progreso-scroll" id="progresoScroll"></div>
 
-  <!-- ================= PANTALLA DE APERTURA (automática) ================= -->
   <div class="apertura" id="apertura" aria-hidden="true">
     <div class="intro">
       <div class="intro-anillo">
@@ -522,10 +480,8 @@
     </div>
   </div>
 
-  <!-- Capa de hojas que caen -->
   <div class="hojas" id="hojas" aria-hidden="true"></div>
 
-  <!-- ========================= 1. HERO ========================= -->
   <header class="hero" id="inicio">
     <span class="burbuja b1" data-parallax="0.25"><i></i></span>
     <span class="burbuja b2" data-parallax="-0.15"><i></i></span>
@@ -539,7 +495,6 @@
       <p class="nombre" id="nombre" aria-label="Melanie">Melanie</p>
       <p class="apellidos">Barrios Royet</p>
 
-      <!-- Fecha con diseño elegante -->
       <div class="fecha-hero">
         <span class="lado">Lunes</span>
         <span class="dia">21</span>
@@ -575,7 +530,6 @@
   </header>
 
   <main>
-    <!-- ==================== 2. MENSAJE DE VOZ ==================== -->
     <section class="voz" id="voz">
       <svg class="onda-sep arriba" viewBox="0 0 1440 40" preserveAspectRatio="none"><path fill="#FFFFFF" d="M0 40V20C240 0 480 0 720 20s480 20 720 0v20z"/></svg>
       <div class="contenedor">
@@ -606,7 +560,6 @@
           <div class="tiempos"><span id="tActual">0:00</span><span id="tTotal">0:00</span></div>
           <p class="rep-error" id="repError">No se pudo cargar el audio. Revisa que el archivo esté en el repositorio con el nombre correcto.</p>
 
-          <!-- Audio del mensaje de voz (ruta exacta del repositorio) -->
           <audio id="audioMelanie" preload="metadata">
             <source src="./assets/audio/audio.m4a" type="audio/mp4" />
             Tu navegador no puede reproducir este audio.
@@ -615,7 +568,6 @@
       </div>
     </section>
 
-    <!-- ===================== 3. GALERÍA ===================== -->
     <section class="galeria" id="galeria">
       <svg class="onda-sep arriba" viewBox="0 0 1440 40" preserveAspectRatio="none"><path fill="#F6F5F0" d="M0 40V20C240 40 480 40 720 20S1200 0 1440 20v20z"/></svg>
       <div class="contenedor">
@@ -641,7 +593,6 @@
       </div>
     </section>
 
-    <!-- ==================== 4. CUÁNDO Y DÓNDE ==================== -->
     <section class="lugar" id="lugar">
       <svg class="onda-sep arriba" viewBox="0 0 1440 40" preserveAspectRatio="none"><path fill="#FFFFFF" d="M0 40V20C240 0 480 0 720 20s480 20 720 0v20z"/></svg>
       <div class="contenedor">
@@ -650,7 +601,6 @@
           <h2 class="titulo-seccion">Te <em>espero</em></h2>
         </div>
 
-        <!-- Calendario de diciembre con el 21 destacado -->
         <div class="calendario" id="calendario" data-anim="zoom">
           <div class="cal-mes"><strong>Diciembre</strong><span>2026</span></div>
           <div class="cal-grid" id="calGrid"></div>
@@ -682,7 +632,6 @@
     </section>
   </main>
 
-  <!-- ===================== 5. PIE DE PÁGINA ===================== -->
   <footer>
     <svg class="onda-sep arriba" style="top:0" viewBox="0 0 1440 40" preserveAspectRatio="none"><path fill="#FFFFFF" d="M0 0v20c240 20 480 20 720 0s480-20 720 0V0z"/></svg>
     <div class="contenedor" data-anim="subir">
@@ -694,14 +643,6 @@
   </footer>
 
   <script>
-    /* ================================================================
-       CONFIGURACIÓN EDITABLE — solo toca esta parte
-       ================================================================ */
-
-    // FOTOS DEL CARRUSEL (carpeta ./assets/fotos/ del repositorio)
-    // Para agregar una foto: súbela a assets/fotos/ y añade UNA línea aquí.
-    // Respeta exactamente el nombre y la extensión (.jpeg o .jpg, en minúsculas).
-    // "pie" es opcional: déjalo en "" si no quieres texto sobre la foto.
     const fotosCarrusel = [
       { src: "./assets/fotos/1.jpeg",       pie: "" },
       { src: "./assets/fotos/2.jpeg",       pie: "" },
@@ -711,29 +652,16 @@
       { src: "./assets/fotos/6.jpeg",       pie: "" },
       { src: "./assets/fotos/7.jpeg",       pie: "" },
       { src: "./assets/fotos/8.jpeg",       pie: "" },
-      { src: "./assets/fotos/9.jpeg",       pie: "" },
       { src: "./assets/fotos/10.jpeg",      pie: "" },
       { src: "./assets/fotos/familia.jpg",  pie: "Mi familia" },
       { src: "./assets/fotos/11.jpeg",      pie: "" },
-      // { src: "./assets/fotos/12.jpeg",   pie: "" },   <- ejemplo para agregar otra
     ];
 
-    // El AUDIO está conectado directamente en el elemento <audio id="audioMelanie">
-    // dentro de la sección "Mensaje de voz": ./assets/audio/audio.m4a
-
-    // FECHA Y HORA DEL EVENTO (hora de Colombia, UTC-5)
     const fechaEvento = new Date("2026-12-21T17:00:00-05:00");
-
-    // Segundos entre cada foto del carrusel automático
     const segundosPorFoto = 5;
-
-    /* ================================================================
-       A partir de aquí no hace falta editar nada
-       ================================================================ */
 
     const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    /* ---------- Nombre letra por letra ---------- */
     (function () {
       const el = document.getElementById("nombre");
       const texto = el.textContent;
@@ -747,20 +675,17 @@
       });
     })();
 
-    /* ---------- Pantalla de apertura (automática) ----------
-       Tiempos en milisegundos: súbelos o bájalos para cambiar la duración */
     (function () {
       const ap = document.getElementById("apertura");
       const pasos = reducirMovimiento ? { fin: 200, oculta: 400 } : { fin: 2100, oculta: 3100 };
       setTimeout(() => {
-        ap.classList.add("fin");                       // se abre en círculo
+        ap.classList.add("fin");
         document.body.classList.remove("bloqueado");
-        document.body.classList.add("listo");          // arranca la portada
+        document.body.classList.add("listo");
       }, pasos.fin);
       setTimeout(() => ap.classList.add("oculta"), pasos.oculta);
     })();
 
-    /* ---------- Hojas que caen ---------- */
     (function () {
       if (reducirMovimiento) return;
       const capa = document.getElementById("hojas");
@@ -782,7 +707,6 @@
       }
     })();
 
-    /* ---------- Destellos al tocar ---------- */
     document.addEventListener("pointerdown", e => {
       if (reducirMovimiento) return;
       const colores = ["#9BB382", "#85A06B", "#3F4F35", "#ECECE4"];
@@ -801,7 +725,6 @@
       }
     });
 
-    /* ---------- Cuenta regresiva ---------- */
     (function () {
       const el = {
         d: document.getElementById("cd-dias"),
@@ -810,7 +733,6 @@
         s: document.getElementById("cd-seg"),
       };
       const dos = n => String(n).padStart(2, "0");
-      // Solo anima el número que cambió
       function poner(nodo, valor) {
         if (nodo.textContent === valor) return;
         nodo.textContent = valor;
@@ -834,7 +756,6 @@
       actualizar();
     })();
 
-    /* ---------- Reproductor de audio ---------- */
     (function () {
       const audio = document.getElementById("audioMelanie");
       const fuente = audio.querySelector("source");
@@ -849,21 +770,17 @@
       const ondas = document.getElementById("ondas");
       const error = document.getElementById("repError");
 
-      // Muestra un aviso claro si algo falla
       function avisar(texto) {
         error.textContent = texto;
         error.style.display = "block";
         estado(false);
       }
-      // ¿El navegador soporta el formato .m4a (AAC dentro de MP4)?
       if (!audio.canPlayType("audio/mp4")) {
         avisar("Tu navegador no puede reproducir este formato de audio (.m4a). Prueba abriendo la invitación en Chrome o Safari.");
       }
-      // Si el archivo no existe o no carga, el error llega por el <source>
       fuente.addEventListener("error", () =>
         avisar("No se pudo cargar el audio. Revisa que exista assets/audio/audio.m4a en el repositorio."));
 
-      // Barras de onda decorativas (se colorean según avanza el audio)
       const NUM_BARRAS = 36;
       for (let i = 0; i < NUM_BARRAS; i++) {
         const b = document.createElement("i");
@@ -886,7 +803,6 @@
         btn.setAttribute("aria-label", sonando ? "Pausar mensaje de voz" : "Reproducir mensaje de voz");
       }
 
-      // Solo se reproduce cuando el usuario toca el botón (regla de móviles)
       btn.addEventListener("click", () => {
         if (audio.paused) audio.play().catch(() => avisar("No se pudo reproducir el audio. Intenta tocar el botón de nuevo."));
         else audio.pause();
@@ -906,7 +822,6 @@
         barras.forEach((b, i) => b.classList.toggle("pasada", i < limite));
       });
 
-      // Saltar a un punto tocando o arrastrando la barra
       function buscar(e) {
         if (!audio.duration) return;
         const r = barra.getBoundingClientRect();
@@ -919,7 +834,6 @@
       barra.addEventListener("pointerup", () => { arrastrando = false; });
     })();
 
-    /* ---------- Carrusel de fotos ---------- */
     (function () {
       const pista = document.getElementById("pista");
       const puntos = document.getElementById("puntos");
@@ -942,11 +856,9 @@
         img.loading = i === 0 ? "eager" : "lazy";
         img.draggable = false;
 
-        // Fotos horizontales: se muestran completas sobre el fondo desenfocado
         img.addEventListener("load", () => {
           if (img.naturalWidth > img.naturalHeight) slide.classList.add("horizontal");
         });
-        // Si la foto aún no existe, se muestra un recuadro en su lugar
         img.addEventListener("error", () => {
           img.remove(); fondo.remove();
           const ph = document.createElement("div");
@@ -982,7 +894,6 @@
       document.getElementById("prev").addEventListener("click", () => { ir(actual - 1); reiniciarAuto(); });
       document.getElementById("next").addEventListener("click", () => { ir(actual + 1); reiniciarAuto(); });
 
-      // Deslizar con el dedo
       let inicioX = 0, deltaX = 0, tocando = false;
       pista.addEventListener("touchstart", e => {
         inicioX = e.touches[0].clientX; deltaX = 0; tocando = true;
@@ -1002,7 +913,6 @@
         reiniciarAuto();
       });
 
-      // Cambio automático con barrita de tiempo
       function detenerAuto() {
         clearTimeout(autoplay);
         tiempo.classList.remove("corre");
@@ -1024,15 +934,14 @@
       reiniciarAuto();
     })();
 
-    /* ---------- Calendario de diciembre ---------- */
     (function () {
       const grid = document.getElementById("calGrid");
       ["L", "M", "M", "J", "V", "S", "D"].forEach(d => {
         const c = document.createElement("div");
         c.className = "dsem"; c.textContent = d; grid.appendChild(c);
       });
-      const anio = 2026, mes = 11, diaEvento = 21;        // mes 11 = diciembre
-      const primerDia = (new Date(anio, mes, 1).getDay() + 6) % 7;   // lunes = 0
+      const anio = 2026, mes = 11, diaEvento = 21;
+      const primerDia = (new Date(anio, mes, 1).getDay() + 6) % 7;
       const diasMes = new Date(anio, mes + 1, 0).getDate();
       for (let i = 0; i < primerDia; i++) grid.appendChild(document.createElement("div"));
       for (let d = 1; d <= diasMes; d++) {
@@ -1044,7 +953,6 @@
       }
     })();
 
-    /* ---------- Animaciones al hacer scroll ---------- */
     const observador = new IntersectionObserver(entradas => {
       entradas.forEach(en => {
         if (!en.isIntersecting) return;
@@ -1055,7 +963,6 @@
     }, { threshold: 0.18 });
     document.querySelectorAll("[data-anim]").forEach(el => observador.observe(el));
 
-    /* ---------- Barra de progreso y parallax ---------- */
     (function () {
       const barra = document.getElementById("progresoScroll");
       const capas = document.querySelectorAll("[data-parallax]");
