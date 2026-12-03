@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mis 15 Años — Melanie Barrios Royet</title>
+  <meta name="description" content="Estás invitado a celebrar los 15 años de Melanie Barrios Royet. 21 de diciembre de 2026, 5:00 PM, Casa Grande - Caracolí." />
+  <meta name="theme-color" content="#3F4F35" />
+
+  <!-- ============================================================
+       OPEN GRAPH (vista previa cuando envíes el enlace por WhatsApp)
+       Usa la foto 10.jpeg del repositorio.
+       El "?v=2" al final obliga a WhatsApp a descargar la imagen de nuevo
+       en lugar de usar la que tenía guardada. Si vuelves a cambiar la foto,
+       cambia también el número (?v=3, ?v=4...) en og:image y og:image:secure_url.
+       ============================================================ -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mis 15 Años — Melanie Barrios Royet" />
+  <meta property="og:description" content="Estás invitado · 21 de diciembre de 2026 · 5:00 PM · Casa Grande - Caracolí" />
+  <meta property="og:url" content="https://mateo3008.github.io/invitacion/" />
+  <meta property="og:image" content="https://mateo3008.github.io/invitacion/assets/fotos/10.jpeg?v=2" />
+  <meta property="og:image:secure_url" content="https://mateo3008.github.io/invitacion/assets/fotos/10.jpeg?v=2" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="Melanie Barrios Royet — Mis 15 años" />
+  <meta property="og:locale" content="es_CO" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       VARIABLES DE COLOR Y TIPOGRAFÍA
+       ============================================================ */
+    :root {
+      --salvia: #9BB382;
+      --oliva: #85A06B;
+      --oliva-profundo: #3F4F35;
+      --fondo: #F6F5F0;
+      --blanco: #FFFFFF;
+      --superficie: #ECECE4;
+      --texto: #1F241C;
+      --texto-sec: #56614F;
+
+      --f-script: 'Great Vibes', cursive;
+      --f-titulo: 'Playfair Display', serif;
+      --f-texto: 'Poppins', system-ui, sans-serif;
+
+      --radio: 22px;
+      --sombra: 0 10px 30px rgba(63, 79, 53, 0.12);
+      --curva: cubic-bezier(.22, .8, .3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--f-texto);
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body.bloqueado { overflow: hidden; }   /* Mientras la pantalla de apertura está visible */
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .contenedor { width: 100%; max-width: 520px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
+    section { padding: 72px 0; position: relative; }
+
+    .etiqueta {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: .72rem; letter-spacing: .28em; text-transform: uppercase;
+      color: var(--oliva); font-weight: 600; margin-bottom: 8px;
+    }
+    .etiqueta::before, .etiqueta::after { content: ""; width: 22px; height: 1px; background: currentColor; }
+    .titulo-seccion {
+      font-family: var(--f-titulo); font-weight: 800;
+      font-size: clamp(1.8rem, 7.5vw, 2.3rem);
+      color: var(--oliva-profundo); line-height: 1.15;
+    }
+    .titulo-seccion em { font-family: var(--f-script); font-style: normal; font-weight: 400; color: var(--oliva); font-size: 1.25em; }
+    .cabecera { text-align: center; margin-bottom: 30px; }
+    .cabecera p { color: var(--texto-sec); margin-top: 8px; font-size: .95rem; }
+
+    /* ============================================================
+       ANIMACIONES DE APARICIÓN AL HACER SCROLL
+       data-anim="subir" | "zoom" | "izq" | "der"  ·  data-retraso en ms
+       ============================================================ */
+    [data-anim] { opacity: 0; transition: opacity .9s var(--curva), transform .9s var(--curva); }
+    [data-anim="subir"] { transform: translateY(40px); }
+    [data-anim="zoom"]  { transform: scale(.85); }
+    [data-anim="izq"]   { transform: translateX(-50px); }
+    [data-anim="der"]   { transform: translateX(50px); }
+    [data-anim].visible { opacity: 1; transform: none; }
+
+    /* Barra de progreso de lectura (arriba) */
+    .progreso-scroll {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 50;
+      background: linear-gradient(90deg, var(--salvia), var(--oliva-profundo));
+    }
+
+    /* ============================================================
+       PANTALLA DE APERTURA (automática, ~2,5 s)
+       Un anillo con la "M" se dibuja solo y luego la pantalla
+       se abre en círculo desde el centro, revelando la invitación.
+       ============================================================ */
+    @keyframes girar { to { transform: rotate(360deg) } }
+
+    .apertura {
+      position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+      background: radial-gradient(circle at 50% 45%, #56704a 0%, var(--oliva-profundo) 70%);
+      clip-path: circle(150% at 50% 50%);
+    }
+    /* Se abre en círculo hacia el centro */
+    .apertura.fin { animation: abrir-circulo 1s cubic-bezier(.7,0,.3,1) forwards; }
+    @keyframes abrir-circulo { to { clip-path: circle(0% at 50% 50%); } }
+    .apertura.oculta { display: none; }
+
+    .intro { text-align: center; color: var(--blanco); }
+    .apertura.fin .intro { animation: intro-sale .6s ease forwards; }
+    @keyframes intro-sale { to { transform: scale(1.25); opacity: 0; } }
+
+    .intro-anillo { width: 150px; height: 150px; margin: 0 auto 18px; position: relative; }
+    .intro-anillo svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .intro-anillo circle {
+      fill: none; stroke: var(--salvia); stroke-width: 1.5; stroke-linecap: round;
+      stroke-dasharray: 440; stroke-dashoffset: 440;
+      animation: trazar 1.4s cubic-bezier(.6,0,.3,1) .2s forwards;
+    }
+    .intro-anillo circle.fino { stroke: rgba(255,255,255,.35); stroke-width: 1; stroke-dasharray: 3 6; stroke-dashoffset: 0; opacity: 0; animation: aparecer-m .6s ease 1s forwards; }
+    @keyframes trazar { to { stroke-dashoffset: 0; } }
+    .intro-anillo span {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-family: var(--f-script); font-size: 4.4rem; line-height: 1; color: var(--blanco);
+      opacity: 0; transform: scale(.6);
+      animation: aparecer-m .9s var(--curva) .8s forwards;
+    }
+    @keyframes aparecer-m { to { opacity: 1; transform: none; } }
+    .intro-texto {
+      font-size: .72rem; letter-spacing: .5em; text-transform: uppercase; padding-left: .5em;
+      opacity: 0; animation: aparecer-m .8s ease 1.2s forwards;
+    }
+
+    /* ============================================================
+       HOJAS QUE CAEN (decoración de fondo)
+       ============================================================ */
+    .hojas { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+    .hoja {
+      position: absolute; top: -40px; color: var(--oliva); opacity: .55;
+      animation: caer linear infinite;
+    }
+    .hoja svg { width: 100%; height: 100%; animation: balanceo ease-in-out infinite alternate; }
+    @keyframes caer { to { transform: translateY(115vh); } }
+    @keyframes balanceo { from { transform: translateX(-25px) rotate(-35deg); } to { transform: translateX(25px) rotate(35deg); } }
+
+    /* Destellos al tocar la pantalla */
+    .chispa {
+      position: fixed; width: 8px; height: 8px; pointer-events: none; z-index: 60;
+      background: var(--oliva); border-radius: 50%;
+      animation: chispa .8s ease-out forwards;
+    }
+    @keyframes chispa { to { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; } }
+
+    /* ============================================================
+       1. HERO / PORTADA
+       ============================================================ */
+    .hero {
+      position: relative; min-height: 100svh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 56px 0 40px; overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(155,179,130,.45) 0, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(133,160,107,.40) 0, transparent 50%),
+        var(--fondo);
+    }
+    .burbuja {
+      position: absolute; border-radius: 50%; z-index: 1;
+      background: linear-gradient(135deg, var(--salvia), var(--oliva));
+      opacity: .18; will-change: transform;
+    }
+    .burbuja i { display: block; width: 100%; height: 100%; border-radius: 50%; background: inherit; animation: flotar 9s ease-in-out infinite; }
+    .burbuja.b1 { width: 180px; height: 180px; top: -50px; right: -60px; }
+    .burbuja.b2 { width: 100px; height: 100px; bottom: 10%; left: -35px; }
+    .burbuja.b3 { width: 42px; height: 42px; top: 22%; left: 12%; opacity: .3; }
+    .burbuja.b4 { width: 26px; height: 26px; bottom: 24%; right: 14%; opacity: .35; }
+    @keyframes flotar { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-22px) } }
+
+    /* Anillo giratorio detrás del "15" */
+    .anillo {
+      position: absolute; top: 50%; left: 50%; width: 280px; height: 280px; margin: -230px 0 0 -140px;
+      border-radius: 50%; border: 1.5px dashed rgba(133,160,107,.45);
+      animation: girar 40s linear infinite; z-index: 1;
+    }
+    .anillo::after {
+      content: ""; position: absolute; top: -6px; left: 50%; width: 12px; height: 12px; border-radius: 50%;
+      background: var(--oliva);
+    }
+
+    .hero-contenido > * { opacity: 0; }
+    .listo .hero-contenido > * { animation: entrar 1s var(--curva) forwards; }
+    .listo .hero-contenido > *:nth-child(1) { animation-delay: .2s; }
+    .listo .hero-contenido > *:nth-child(2) { animation-delay: .4s; }
+    .listo .hero-contenido > *:nth-child(3) { animation-delay: .7s; }
+    .listo .hero-contenido > *:nth-child(4) { animation-delay: 1.5s; }
+    .listo .hero-contenido > *:nth-child(5) { animation-delay: 1.8s; }
+    .listo .hero-contenido > *:nth-child(6) { animation-delay: 2.1s; }
+    .listo .hero-contenido > *:nth-child(7) { animation-delay: 2.5s; }
+    @keyframes entrar { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+
+    .hero .pre { font-size: .78rem; letter-spacing: .35em; text-transform: uppercase; color: var(--texto-sec); }
+    .mis15 {
+      font-family: var(--f-titulo); font-weight: 800;
+      font-size: clamp(4.5rem, 26vw, 7.5rem); line-height: .95; margin-top: 8px;
+      background: linear-gradient(110deg, var(--oliva-profundo) 20%, var(--salvia) 40%, var(--oliva-profundo) 60%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: brillo 5s linear infinite;
+    }
+    @keyframes brillo { from { background-position: 100% 0 } to { background-position: -150% 0 } }
+    .mis15 small { display: block; font-size: .26em; letter-spacing: .5em; font-weight: 600; margin-top: 6px; padding-left: .5em; }
+
+    /* Nombre escrito letra por letra */
+    .nombre {
+      font-family: var(--f-script); font-weight: 400;
+      font-size: clamp(3rem, 15vw, 4rem); color: var(--oliva-profundo);
+      line-height: 1.1; margin: 14px 0 0;
+    }
+    .nombre span { display: inline-block; opacity: 0; transform: translateY(20px) rotate(-8deg); }
+    .listo .nombre span { animation: letra .7s var(--curva) forwards; }
+    @keyframes letra { to { opacity: 1; transform: none; } }
+    .apellidos { font-size: .85rem; letter-spacing: .3em; text-transform: uppercase; color: var(--texto-sec); font-weight: 500; }
+
+    /* ---------- Bloque de fecha elegante (reemplaza los recuadros) ---------- */
+    .fecha-hero {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      max-width: 340px; margin: 30px auto 14px; color: var(--oliva-profundo);
+    }
+    .fecha-hero .lado {
+      font-size: .72rem; letter-spacing: .25em; text-transform: uppercase; font-weight: 600;
+      border-top: 1px solid var(--oliva); border-bottom: 1px solid var(--oliva); padding: 8px 0;
+    }
+    .fecha-hero .dia {
+      font-family: var(--f-titulo); font-weight: 800; font-size: 3.4rem; line-height: 1; padding: 0 18px;
+    }
+    .fecha-hero .anio { grid-column: 1 / -1; font-size: .8rem; letter-spacing: .6em; margin-top: 8px; padding-left: .6em; color: var(--texto-sec); }
+    .detalle-hero {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      font-size: .9rem; color: var(--texto-sec); margin-bottom: 26px;
+    }
+    .detalle-hero div { display: inline-flex; align-items: center; gap: 8px; }
+    .detalle-hero svg { width: 16px; height: 16px; color: var(--oliva); }
+
+    /* Distintivo "Lluvia de sobres" en la portada */
+    .detalle-hero .sobres {
+      position: relative; overflow: hidden; margin-top: 12px;
+      gap: 10px; padding: 9px 20px 9px 14px; border-radius: 999px;
+      background: var(--oliva-profundo); color: var(--blanco);
+      font-size: .78rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(63,79,53,.28);
+    }
+    .detalle-hero .sobres svg { width: 22px; height: 22px; color: var(--salvia); animation: sobre-bota 2.4s ease-in-out infinite; }
+    @keyframes sobre-bota {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      20% { transform: translateY(-3px) rotate(-8deg); }
+      40% { transform: translateY(0) rotate(6deg); }
+      60% { transform: translateY(-2px) rotate(-3deg); }
+      80% { transform: translateY(0) rotate(0); }
+    }
+    /* Destello que cruza el distintivo */
+    .detalle-hero .sobres::after {
+      content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.28), transparent);
+      animation: cruzar 3.5s ease-in-out 1s infinite;
+    }
+    @keyframes cruzar { 0% { left: -60%; } 45%, 100% { left: 130%; } }
+
+    /* Cuenta regresiva con efecto al cambiar cada número */
+    .cuenta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 360px; margin: 0 auto; }
+    .cuenta > div {
+      background: var(--oliva-profundo); color: var(--blanco);
+      border-radius: 16px; padding: 12px 4px; position: relative; overflow: hidden;
+      box-shadow: 0 8px 20px rgba(63,79,53,.25);
+    }
+    .cuenta > div::before {
+      content: ""; position: absolute; inset: 0 0 50% 0; background: rgba(255,255,255,.06);
+    }
+    .cuenta strong { display: block; font-family: var(--f-titulo); font-size: 1.7rem; line-height: 1; }
+    .cuenta strong.cambio { animation: voltear .5s var(--curva); }
+    @keyframes voltear { 0% { transform: rotateX(90deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+    .cuenta span { font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+    .cuenta-fin { font-family: var(--f-titulo); font-size: 1.4rem; color: var(--oliva-profundo); }
+
+    .scroll-hint {
+      margin-top: 32px; display: inline-flex; flex-direction: column; align-items: center; gap: 8px;
+      font-size: .68rem; letter-spacing: .25em; text-transform: uppercase; color: var(--texto-sec); text-decoration: none;
+    }
+    .raton { width: 22px; height: 36px; border: 2px solid var(--oliva); border-radius: 12px; position: relative; }
+    .raton::after {
+      content: ""; position: absolute; left: 50%; top: 6px; width: 4px; height: 8px; margin-left: -2px;
+      border-radius: 2px; background: var(--oliva); animation: rueda 1.6s ease-in-out infinite;
+    }
+    @keyframes rueda { 0% { opacity: 1; transform: translateY(0) } 100% { opacity: 0; transform: translateY(12px) } }
+
+    /* Separador ondulado entre secciones */
+    .onda-sep { position: absolute; left: 0; right: 0; width: 100%; height: 40px; z-index: 2; }
+    .onda-sep.arriba { top: -39px; }
+
+    /* ============================================================
+       2. MENSAJE DE VOZ
+       ============================================================ */
+    .voz { background: var(--blanco); }
+    .reproductor {
+      position: relative; overflow: hidden;
+      background: linear-gradient(145deg, var(--oliva-profundo), #56704a);
+      color: var(--blanco); border-radius: var(--radio); padding: 28px 22px;
+      box-shadow: var(--sombra);
+    }
+    .reproductor .circ {
+      position: absolute; border-radius: 50%; background: rgba(155,179,130,.22);
+      animation: flotar 7s ease-in-out infinite;
+    }
+    .reproductor .circ.c1 { width: 200px; height: 200px; top: -80px; right: -70px; }
+    .reproductor .circ.c2 { width: 90px; height: 90px; bottom: -30px; left: -20px; animation-delay: -3s; }
+    .rep-top { display: flex; align-items: center; gap: 18px; position: relative; z-index: 1; }
+    .btn-play {
+      width: 70px; height: 70px; border-radius: 50%; flex-shrink: 0; position: relative;
+      background: var(--blanco); color: var(--oliva-profundo);
+      display: grid; place-items: center; transition: transform .2s;
+    }
+    .btn-play:active { transform: scale(.92); }
+    .btn-play::before, .btn-play::after {
+      content: ""; position: absolute; inset: 0; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.6); opacity: 0;
+    }
+    .btn-play.sonando::before { animation: onda-anillo 2s ease-out infinite; }
+    .btn-play.sonando::after  { animation: onda-anillo 2s ease-out 1s infinite; }
+    @keyframes onda-anillo { from { transform: scale(1); opacity: .8 } to { transform: scale(1.7); opacity: 0 } }
+    .btn-play svg { width: 28px; height: 28px; transition: transform .3s var(--curva); }
+    .rep-info h3 { font-family: var(--f-titulo); font-size: 1.25rem; line-height: 1.2; }
+    .rep-info p { font-size: .82rem; opacity: .85; }
+
+    .ondas { display: flex; align-items: center; gap: 3px; height: 40px; margin: 22px 0 14px; position: relative; z-index: 1; }
+    .ondas i { flex: 1; background: rgba(255,255,255,.4); border-radius: 3px; transition: background .3s; transform-origin: center; }
+    .ondas i.pasada { background: var(--salvia); }
+    .ondas.activo i { animation: onda 1s ease-in-out infinite; }
+    @keyframes onda { 0%,100% { transform: scaleY(.45) } 50% { transform: scaleY(1) } }
+
+    .barra {
+      position: relative; z-index: 1; height: 8px; border-radius: 999px;
+      background: rgba(255,255,255,.25); cursor: pointer; touch-action: none;
+    }
+    .barra-relleno { height: 100%; width: 0%; border-radius: inherit; background: var(--salvia); position: relative; }
+    .barra-relleno::after {
+      content: ""; position: absolute; right: -8px; top: 50%; transform: translateY(-50%);
+      width: 16px; height: 16px; border-radius: 50%; background: var(--blanco);
+      box-shadow: 0 2px 6px rgba(0,0,0,.25);
+    }
+    .tiempos { display: flex; justify-content: space-between; font-size: .78rem; margin-top: 8px; opacity: .9; position: relative; z-index: 1; }
+    .rep-error { font-size: .8rem; margin-top: 12px; background: rgba(255,255,255,.15); padding: 8px 12px; border-radius: 10px; display: none; position: relative; z-index: 1; }
+
+    /* ============================================================
+       3. CARRUSEL DE FOTOS
+       ============================================================ */
+    .carrusel {
+      position: relative; border-radius: var(--radio); overflow: hidden;
+      background: var(--superficie); box-shadow: 0 20px 45px rgba(63,79,53,.22);
+      aspect-ratio: 4 / 5;
+      user-select: none; -webkit-user-select: none;
+    }
+    .pista { display: flex; height: 100%; transition: transform .6s var(--curva); touch-action: pan-y; }
+    .slide { min-width: 100%; height: 100%; position: relative; overflow: hidden; }
+    .slide .fondo-blur {
+      position: absolute; inset: -20px; background-size: cover; background-position: center;
+      filter: blur(18px) brightness(.9); transform: scale(1.1);
+    }
+    .slide img {
+      position: relative; width: 100%; height: 100%; object-fit: cover; pointer-events: none;
+      transform: scale(1.12); transition: transform 6s ease-out;
+    }
+    .slide.activa img { transform: scale(1); }           /* Efecto zoom suave (Ken Burns) */
+    .slide.horizontal img { object-fit: contain; transform: none; }
+    .slide .sin-foto {
+      position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+      background: linear-gradient(145deg, var(--salvia), var(--oliva)); color: var(--blanco);
+      font-family: var(--f-script); font-size: 2.6rem; padding: 20px;
+    }
+    .pie-foto {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 50px 20px 20px;
+      background: linear-gradient(transparent, rgba(31,36,28,.75));
+      color: var(--blanco); font-size: .95rem; font-weight: 500;
+      opacity: 0; transform: translateY(20px); transition: opacity .6s .3s, transform .6s .3s var(--curva);
+    }
+    .slide.activa .pie-foto { opacity: 1; transform: none; }
+    .flecha {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(255,255,255,.85); color: var(--oliva-profundo);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      display: grid; place-items: center; box-shadow: 0 4px 12px rgba(0,0,0,.15);
+      transition: transform .2s, background .2s;
+    }
+    .flecha:active { transform: translateY(-50%) scale(.88); }
+    .flecha svg { width: 20px; height: 20px; }
+    .flecha.izq { left: 12px; } .flecha.der { right: 12px; }
+    /* Barra de tiempo del cambio automático */
+    .tiempo-slide { position: absolute; top: 0; left: 0; height: 3px; background: var(--salvia); z-index: 3; width: 0; }
+    .tiempo-slide.corre { animation: llenar linear forwards; }
+    @keyframes llenar { to { width: 100%; } }
+    .puntos { display: flex; justify-content: center; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+    .puntos button {
+      width: 9px; height: 9px; border-radius: 999px; background: #d6d8cb;
+      transition: width .4s var(--curva), background .3s;
+    }
+    .puntos button.activo { width: 28px; background: var(--oliva-profundo); }
+
+    /* ============================================================
+       4. CUÁNDO Y DÓNDE (calendario + hora + lugar)
+       ============================================================ */
+    .lugar { background: var(--blanco); }
+    .calendario {
+      background: var(--fondo); border: 1px solid var(--superficie);
+      border-radius: var(--radio); padding: 22px 18px 18px; box-shadow: var(--sombra);
+    }
+    .cal-mes { text-align: center; margin-bottom: 14px; }
+    .cal-mes strong { font-family: var(--f-titulo); font-size: 1.4rem; color: var(--oliva-profundo); }
+    .cal-mes span { display: block; font-size: .7rem; letter-spacing: .4em; color: var(--texto-sec); }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+    .cal-grid .dsem { font-size: .65rem; font-weight: 600; color: var(--oliva); letter-spacing: .1em; padding-bottom: 6px; }
+    .cal-grid .d {
+      aspect-ratio: 1; display: grid; place-items: center; font-size: .85rem; color: var(--texto-sec);
+      border-radius: 50%; opacity: 0; transform: scale(.4);
+    }
+    .calendario.visible .d { animation: aparecer-dia .4s var(--curva) forwards; }
+    @keyframes aparecer-dia { to { opacity: 1; transform: none; } }
+    .cal-grid .d.evento {
+      position: relative; background: var(--oliva-profundo); color: var(--blanco); font-weight: 600;
+    }
+    .cal-grid .d.evento::before {
+      content: ""; position: absolute; inset: -4px; border-radius: 50%;
+      border: 2px solid var(--oliva); animation: onda-anillo 2s ease-out infinite;
+    }
+    .cal-grid .d.evento::after {
+      content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 1.5px solid var(--salvia);
+    }
+
+    .info-par { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .info {
+      position: relative; overflow: hidden; border-radius: var(--radio); padding: 22px 16px 20px;
+      background: linear-gradient(150deg, var(--oliva-profundo), #56704a); color: var(--blanco);
+      box-shadow: var(--sombra); transition: transform .3s var(--curva);
+    }
+    .info:active { transform: scale(.97); }
+    .info::after {
+      content: ""; position: absolute; width: 110px; height: 110px; border-radius: 50%;
+      right: -40px; top: -40px; background: rgba(155,179,130,.22);
+    }
+    .info.clara { background: var(--superficie); color: var(--oliva-profundo); }
+    .info.clara::after { background: rgba(133,160,107,.25); }
+    .info small { display: block; font-size: .65rem; letter-spacing: .25em; text-transform: uppercase; opacity: .8; margin-top: 14px; }
+    .info strong { display: block; font-family: var(--f-titulo); font-size: 1.35rem; line-height: 1.2; margin-top: 2px; }
+    .info .sub { font-size: .78rem; opacity: .8; }
+
+    /* Íconos de línea animados (se "dibujan" al aparecer) */
+    .ico-linea { width: 40px; height: 40px; position: relative; z-index: 1; }
+    .ico-linea * { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+                   stroke-dasharray: 80; stroke-dashoffset: 80; }
+    .visible .ico-linea * { animation: dibujar 1.6s ease forwards; }
+    @keyframes dibujar { to { stroke-dashoffset: 0; } }
+    /* Manecilla del reloj girando */
+    .manecilla { transform-origin: 20px 20px; }
+    .visible .manecilla { animation: dibujar 1.6s ease forwards, girar 6s linear 1.6s infinite; }
+    /* Pin de ubicación rebotando */
+    .visible .ico-pin { animation: rebotar-pin 2s ease-in-out 1.6s infinite; }
+    @keyframes rebotar-pin { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+
+    /* ============================================================
+       5. PIE DE PÁGINA
+       ============================================================ */
+    footer {
+      background: var(--oliva-profundo); color: var(--blanco); text-align: center;
+      padding: 80px 0 44px; position: relative; overflow: hidden;
+    }
+    footer .monograma {
+      width: 92px; height: 92px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center;
+      border: 1.5px solid rgba(155,179,130,.6); position: relative;
+    }
+    footer .monograma::before {
+      content: ""; position: absolute; inset: -9px; border-radius: 50%;
+      border: 1px dashed rgba(155,179,130,.45); animation: girar 25s linear infinite;
+    }
+    footer .monograma span { font-family: var(--f-script); font-size: 2.8rem; color: var(--salvia); }
+    footer .script { font-family: var(--f-script); font-size: 2.9rem; color: var(--salvia); line-height: 1.1; }
+    footer p { opacity: .88; margin: 12px auto 0; font-size: .95rem; max-width: 360px; }
+    footer .firma { font-size: .72rem; opacity: .55; margin-top: 36px; letter-spacing: .3em; text-transform: uppercase; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+      [data-anim] { opacity: 1; transform: none; }
+      .hojas { display: none; }
+    }
+  </style>
+</head>
+<body class="bloqueado">
+
+  <div class="progreso-scroll" id="progresoScroll"></div>
+
+  <!-- ================= PANTALLA DE APERTURA (automática) ================= -->
+  <div class="apertura" id="apertura" aria-hidden="true">
+    <div class="intro">
+      <div class="intro-anillo">
+        <svg viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="70" />
+          <circle class="fino" cx="75" cy="75" r="62" />
+        </svg>
+        <span>M</span>
+      </div>
+      <p class="intro-texto">Mis 15 años</p>
+    </div>
+  </div>
+
+  <!-- Capa de hojas que caen -->
+  <div class="hojas" id="hojas" aria-hidden="true"></div>
+
+  <!-- ========================= 1. HERO ========================= -->
+  <header class="hero" id="inicio">
+    <span class="burbuja b1" data-parallax="0.25"><i></i></span>
+    <span class="burbuja b2" data-parallax="-0.15"><i></i></span>
+    <span class="burbuja b3" data-parallax="0.4"><i></i></span>
+    <span class="burbuja b4" data-parallax="-0.3"><i></i></span>
+    <div class="anillo" aria-hidden="true"></div>
+
+    <div class="contenedor hero-contenido">
+      <p class="pre">Estás invitado a celebrar</p>
+      <h1 class="mis15">MIS 15<small>AÑOS</small></h1>
+      <p class="nombre" id="nombre" aria-label="Melanie">Melanie</p>
+      <p class="apellidos">Barrios Royet</p>
+
+      <!-- Fecha con diseño elegante -->
+      <div class="fecha-hero">
+        <span class="lado">Lunes</span>
+        <span class="dia">21</span>
+        <span class="lado">Diciembre</span>
+        <span class="anio">2026</span>
+      </div>
+
+      <div class="detalle-hero">
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          5:00 PM
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Casa Grande - Caracolí
+        </div>
+        <div class="sobres">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>
+          Lluvia de sobres
+        </div>
+      </div>
+
+      <div>
+        <div class="cuenta" id="cuenta" aria-live="polite">
+          <div><strong id="cd-dias">00</strong><span>Días</span></div>
+          <div><strong id="cd-horas">00</strong><span>Horas</span></div>
+          <div><strong id="cd-min">00</strong><span>Min</span></div>
+          <div><strong id="cd-seg">00</strong><span>Seg</span></div>
+        </div>
+        <a href="#voz" class="scroll-hint"><span class="raton"></span>Desliza</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. MENSAJE DE VOZ ==================== -->
+    <section class="voz" id="voz">
+      <svg class="onda-sep arriba" viewBox="0 0 1440 40" preserveAspectRatio="none"><path fill="#FFFFFF" d="M0 40V20C240 0 480 0 720 20s480 20 720 0v20z"/></svg>
+      <div class="contenedor">
+        <div class="cabecera" data-anim="subir">
+          <span class="etiqueta">Un mensaje para ti</span>
+          <h2 class="titulo-seccion">Escucha a <em>Melanie</em></h2>
+          <p>Dale play y descubre lo que tiene para decirte.</p>
+        </div>
+
+        <div class="reproductor" data-anim="zoom" data-retraso="150">
+          <span class="circ c1"></span><span class="circ c2"></span>
+          <div class="rep-top">
+            <button class="btn-play" id="btnPlay" aria-label="Reproducir mensaje de voz">
+              <svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.8-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
+              <svg id="icoPausa" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+            </button>
+            <div class="rep-info">
+              <h3>Mensaje de voz</h3>
+              <p>de Melanie, con mucho cariño</p>
+            </div>
+          </div>
+
+          <div class="ondas" id="ondas" aria-hidden="true"></div>
+
+          <div class="barra" id="barra" role="slider" aria-label="Progreso del audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="barra-relleno" id="relleno"></div>
+          </div>
+          <div class="tiempos"><span id="tActual">0:00</span><span id="tTotal">0:00</span></div>
+          <p class="rep-error" id="repError">No se pudo cargar el audio. Revisa que el archivo esté en el repositorio con el nombre correcto.</p>
+
+          <!-- Audio del mensaje de voz (ruta exacta del repositorio) -->
+          <audio id="audioMelanie" preload="metadata">
+            <source src="./assets/audio/audio.m4a" type="audio/mp4" />
+            Tu navegador no puede reproducir este audio.
+          </audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. GALERÍA ===================== -->
+    <section class="galeria" id="galeria">
+      <svg class="onda-sep arriba" viewBox="0 0 1440 40" preserveAspectRatio="none"><path fill="#F6F5F0" d="M0 40V20C240 40 480 40 720 20S1200 0 1440 20v20z"/></svg>
+      <div class="contenedor">
+        <div class="cabecera" data-anim="subir">
+          <span class="etiqueta">Galería</span>
+          <h2 class="titulo-seccion">Momentos de <em>Melanie</em></h2>
+          <p>Desliza para ver más fotos.</p>
+        </div>
+
+        <div data-anim="subir" data-retraso="150">
+          <div class="carrusel" id="carrusel">
+            <div class="tiempo-slide" id="tiempoSlide"></div>
+            <div class="pista" id="pista"></div>
+            <button class="flecha izq" id="prev" aria-label="Foto anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="flecha der" id="next" aria-label="Foto siguiente">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+          <div class="puntos" id="puntos"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CUÁNDO Y DÓNDE ==================== -->
+    <section class="lugar" id="lugar">
+      <svg class="onda-sep arriba" viewBox="0 0 1440 40" preserveAspectRatio="none"><path fill="#FFFFFF" d="M0 40V20C240 0 480 0 720 20s480 20 720 0v20z"/></svg>
+      <div class="contenedor">
+        <div class="cabecera" data-anim="subir">
+          <span class="etiqueta">Cuándo y dónde</span>
+          <h2 class="titulo-seccion">Te <em>espero</em></h2>
+        </div>
+
+        <!-- Calendario de diciembre con el 21 destacado -->
+        <div class="calendario" id="calendario" data-anim="zoom">
+          <div class="cal-mes"><strong>Diciembre</strong><span>2026</span></div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+
+        <div class="info-par">
+          <div class="info" data-anim="izq" data-retraso="100">
+            <svg class="ico-linea" viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r="16"/>
+              <path d="M20 9v2M20 29v2M9 20h2M29 20h2"/>
+              <path class="manecilla" d="M20 20V12"/>
+              <path d="M20 20l5 3"/>
+            </svg>
+            <small>Hora</small>
+            <strong>5:00 PM</strong>
+            <span class="sub">12/21/2026</span>
+          </div>
+          <div class="info clara" data-anim="der" data-retraso="200">
+            <svg class="ico-linea ico-pin" viewBox="0 0 40 40">
+              <path d="M20 36s11-9.6 11-18.5a11 11 0 1 0-22 0C9 26.4 20 36 20 36z"/>
+              <circle cx="20" cy="17.5" r="4"/>
+            </svg>
+            <small>Lugar</small>
+            <strong>Casa Grande</strong>
+            <span class="sub">Caracolí</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 5. PIE DE PÁGINA ===================== -->
+  <footer>
+    <svg class="onda-sep arriba" style="top:0" viewBox="0 0 1440 40" preserveAspectRatio="none"><path fill="#FFFFFF" d="M0 0v20c240 20 480 20 720 0s480-20 720 0V0z"/></svg>
+    <div class="contenedor" data-anim="subir">
+      <div class="monograma"><span>M</span></div>
+      <p class="script">Gracias por ser parte</p>
+      <p>Tu compañía hará de esta noche algo inolvidable.<br>Te espero para celebrar juntos.</p>
+      <p class="firma">Melanie · XV · 21.12.2026</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ================================================================
+       CONFIGURACIÓN EDITABLE — solo toca esta parte
+       ================================================================ */
+
+    // FOTOS DEL CARRUSEL (carpeta ./assets/fotos/ del repositorio)
+    // Para agregar una foto: súbela a assets/fotos/ y añade UNA línea aquí.
+    // Respeta exactamente el nombre y la extensión (.jpeg o .jpg, en minúsculas).
+    // "pie" es opcional: déjalo en "" si no quieres texto sobre la foto.
+    const fotosCarrusel = [
+      { src: "./assets/fotos/1.jpeg",       pie: "" },
+      { src: "./assets/fotos/2.jpeg",       pie: "" },
+      { src: "./assets/fotos/3.jpeg",       pie: "" },
+      { src: "./assets/fotos/4.jpeg",       pie: "" },
+      { src: "./assets/fotos/5.jpeg",       pie: "" },
+      { src: "./assets/fotos/6.jpeg",       pie: "" },
+      { src: "./assets/fotos/7.jpeg",       pie: "" },
+      { src: "./assets/fotos/8.jpeg",       pie: "" },
+      { src: "./assets/fotos/9.jpeg",       pie: "" },
+      { src: "./assets/fotos/10.jpeg",      pie: "" },
+      { src: "./assets/fotos/familia.jpg",  pie: "Mi familia" },
+      { src: "./assets/fotos/11.jpeg",      pie: "" },
+      // { src: "./assets/fotos/12.jpeg",   pie: "" },   <- ejemplo para agregar otra
+    ];
+
+    // El AUDIO está conectado directamente en el elemento <audio id="audioMelanie">
+    // dentro de la sección "Mensaje de voz": ./assets/audio/audio.m4a
+
+    // FECHA Y HORA DEL EVENTO (hora de Colombia, UTC-5)
+    const fechaEvento = new Date("2026-12-21T17:00:00-05:00");
+
+    // Segundos entre cada foto del carrusel automático
+    const segundosPorFoto = 5;
+
+    /* ================================================================
+       A partir de aquí no hace falta editar nada
+       ================================================================ */
+
+    const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---------- Nombre letra por letra ---------- */
+    (function () {
+      const el = document.getElementById("nombre");
+      const texto = el.textContent;
+      el.innerHTML = "";
+      [...texto].forEach((letra, i) => {
+        const s = document.createElement("span");
+        s.textContent = letra;
+        s.setAttribute("aria-hidden", "true");
+        s.style.animationDelay = (0.8 + i * 0.09) + "s";
+        el.appendChild(s);
+      });
+    })();
+
+    /* ---------- Pantalla de apertura (automática) ----------
+       Tiempos en milisegundos: súbelos o bájalos para cambiar la duración */
+    (function () {
+      const ap = document.getElementById("apertura");
+      const pasos = reducirMovimiento ? { fin: 200, oculta: 400 } : { fin: 2100, oculta: 3100 };
+      setTimeout(() => {
+        ap.classList.add("fin");                       // se abre en círculo
+        document.body.classList.remove("bloqueado");
+        document.body.classList.add("listo");          // arranca la portada
+      }, pasos.fin);
+      setTimeout(() => ap.classList.add("oculta"), pasos.oculta);
+    })();
+
+    /* ---------- Hojas que caen ---------- */
+    (function () {
+      if (reducirMovimiento) return;
+      const capa = document.getElementById("hojas");
+      const formaHoja = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6 6 4 12 6 18c1 2 3 3 6 4 3-1 5-2 6-4 2-6 0-12-6-16zm0 4v14" stroke="rgba(255,255,255,.5)" stroke-width=".8"/></svg>';
+      const cantidad = window.innerWidth < 600 ? 10 : 16;
+      for (let i = 0; i < cantidad; i++) {
+        const h = document.createElement("span");
+        h.className = "hoja";
+        const tam = 12 + Math.random() * 14;
+        h.style.width = h.style.height = tam + "px";
+        h.style.left = Math.random() * 100 + "%";
+        h.style.animationDuration = (10 + Math.random() * 12) + "s";
+        h.style.animationDelay = (-Math.random() * 20) + "s";
+        h.style.opacity = (0.25 + Math.random() * 0.4).toFixed(2);
+        if (Math.random() > .5) h.style.color = "#9BB382";
+        h.innerHTML = formaHoja;
+        h.firstChild.style.animationDuration = (2 + Math.random() * 2) + "s";
+        capa.appendChild(h);
+      }
+    })();
+
+    /* ---------- Destellos al tocar ---------- */
+    document.addEventListener("pointerdown", e => {
+      if (reducirMovimiento) return;
+      const colores = ["#9BB382", "#85A06B", "#3F4F35", "#ECECE4"];
+      for (let i = 0; i < 8; i++) {
+        const c = document.createElement("span");
+        c.className = "chispa";
+        const ang = (Math.PI * 2 * i) / 8;
+        const dist = 30 + Math.random() * 25;
+        c.style.left = (e.clientX - 4) + "px";
+        c.style.top = (e.clientY - 4) + "px";
+        c.style.background = colores[i % colores.length];
+        c.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+        c.style.setProperty("--dy", Math.sin(ang) * dist + "px");
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 800);
+      }
+    });
+
+    /* ---------- Cuenta regresiva ---------- */
+    (function () {
+      const el = {
+        d: document.getElementById("cd-dias"),
+        h: document.getElementById("cd-horas"),
+        m: document.getElementById("cd-min"),
+        s: document.getElementById("cd-seg"),
+      };
+      const dos = n => String(n).padStart(2, "0");
+      // Solo anima el número que cambió
+      function poner(nodo, valor) {
+        if (nodo.textContent === valor) return;
+        nodo.textContent = valor;
+        nodo.classList.remove("cambio");
+        void nodo.offsetWidth;
+        nodo.classList.add("cambio");
+      }
+      function actualizar() {
+        const diff = fechaEvento - new Date();
+        if (diff <= 0) {
+          document.getElementById("cuenta").outerHTML = '<p class="cuenta-fin">Hoy es el gran día</p>';
+          clearInterval(timer);
+          return;
+        }
+        poner(el.d, dos(Math.floor(diff / 86400000)));
+        poner(el.h, dos(Math.floor(diff / 3600000) % 24));
+        poner(el.m, dos(Math.floor(diff / 60000) % 60));
+        poner(el.s, dos(Math.floor(diff / 1000) % 60));
+      }
+      const timer = setInterval(actualizar, 1000);
+      actualizar();
+    })();
+
+    /* ---------- Reproductor de audio ---------- */
+    (function () {
+      const audio = document.getElementById("audioMelanie");
+      const fuente = audio.querySelector("source");
+
+      const btn = document.getElementById("btnPlay");
+      const icoPlay = document.getElementById("icoPlay");
+      const icoPausa = document.getElementById("icoPausa");
+      const barra = document.getElementById("barra");
+      const relleno = document.getElementById("relleno");
+      const tActual = document.getElementById("tActual");
+      const tTotal = document.getElementById("tTotal");
+      const ondas = document.getElementById("ondas");
+      const error = document.getElementById("repError");
+
+      // Muestra un aviso claro si algo falla
+      function avisar(texto) {
+        error.textContent = texto;
+        error.style.display = "block";
+        estado(false);
+      }
+      // ¿El navegador soporta el formato .m4a (AAC dentro de MP4)?
+      if (!audio.canPlayType("audio/mp4")) {
+        avisar("Tu navegador no puede reproducir este formato de audio (.m4a). Prueba abriendo la invitación en Chrome o Safari.");
+      }
+      // Si el archivo no existe o no carga, el error llega por el <source>
+      fuente.addEventListener("error", () =>
+        avisar("No se pudo cargar el audio. Revisa que exista assets/audio/audio.m4a en el repositorio."));
+
+      // Barras de onda decorativas (se colorean según avanza el audio)
+      const NUM_BARRAS = 36;
+      for (let i = 0; i < NUM_BARRAS; i++) {
+        const b = document.createElement("i");
+        b.style.height = (25 + Math.abs(Math.sin(i * 0.7)) * 60 + Math.random() * 15) + "%";
+        b.style.animationDelay = (i * -0.07).toFixed(2) + "s";
+        ondas.appendChild(b);
+      }
+      const barras = [...ondas.children];
+
+      const formato = s => {
+        if (!isFinite(s)) return "0:00";
+        return Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+      };
+
+      function estado(sonando) {
+        icoPlay.style.display = sonando ? "none" : "block";
+        icoPausa.style.display = sonando ? "block" : "none";
+        btn.classList.toggle("sonando", sonando);
+        ondas.classList.toggle("activo", sonando);
+        btn.setAttribute("aria-label", sonando ? "Pausar mensaje de voz" : "Reproducir mensaje de voz");
+      }
+
+      // Solo se reproduce cuando el usuario toca el botón (regla de móviles)
+      btn.addEventListener("click", () => {
+        if (audio.paused) audio.play().catch(() => avisar("No se pudo reproducir el audio. Intenta tocar el botón de nuevo."));
+        else audio.pause();
+      });
+
+      audio.addEventListener("play", () => estado(true));
+      audio.addEventListener("pause", () => estado(false));
+      audio.addEventListener("ended", () => { estado(false); audio.currentTime = 0; });
+      audio.addEventListener("loadedmetadata", () => { tTotal.textContent = formato(audio.duration); });
+      audio.addEventListener("error", () => avisar("No se pudo cargar el audio. Revisa que exista assets/audio/audio.m4a en el repositorio."));
+      audio.addEventListener("timeupdate", () => {
+        const p = audio.duration ? audio.currentTime / audio.duration : 0;
+        relleno.style.width = p * 100 + "%";
+        barra.setAttribute("aria-valuenow", Math.round(p * 100));
+        tActual.textContent = formato(audio.currentTime);
+        const limite = Math.floor(p * NUM_BARRAS);
+        barras.forEach((b, i) => b.classList.toggle("pasada", i < limite));
+      });
+
+      // Saltar a un punto tocando o arrastrando la barra
+      function buscar(e) {
+        if (!audio.duration) return;
+        const r = barra.getBoundingClientRect();
+        const x = Math.min(Math.max(e.clientX - r.left, 0), r.width);
+        audio.currentTime = (x / r.width) * audio.duration;
+      }
+      let arrastrando = false;
+      barra.addEventListener("pointerdown", e => { arrastrando = true; barra.setPointerCapture(e.pointerId); buscar(e); });
+      barra.addEventListener("pointermove", e => { if (arrastrando) buscar(e); });
+      barra.addEventListener("pointerup", () => { arrastrando = false; });
+    })();
+
+    /* ---------- Carrusel de fotos ---------- */
+    (function () {
+      const pista = document.getElementById("pista");
+      const puntos = document.getElementById("puntos");
+      const caja = document.getElementById("carrusel");
+      const tiempo = document.getElementById("tiempoSlide");
+      const total = fotosCarrusel.length;
+      let actual = 0, autoplay;
+
+      fotosCarrusel.forEach((foto, i) => {
+        const slide = document.createElement("div");
+        slide.className = "slide";
+
+        const fondo = document.createElement("div");
+        fondo.className = "fondo-blur";
+        fondo.style.backgroundImage = `url("${foto.src}")`;
+
+        const img = document.createElement("img");
+        img.src = foto.src;
+        img.alt = foto.pie || `Foto ${i + 1} de Melanie`;
+        img.loading = i === 0 ? "eager" : "lazy";
+        img.draggable = false;
+
+        // Fotos horizontales: se muestran completas sobre el fondo desenfocado
+        img.addEventListener("load", () => {
+          if (img.naturalWidth > img.naturalHeight) slide.classList.add("horizontal");
+        });
+        // Si la foto aún no existe, se muestra un recuadro en su lugar
+        img.addEventListener("error", () => {
+          img.remove(); fondo.remove();
+          const ph = document.createElement("div");
+          ph.className = "sin-foto";
+          ph.textContent = "Melanie";
+          slide.prepend(ph);
+        });
+
+        slide.append(fondo, img);
+        if (foto.pie) {
+          const pie = document.createElement("div");
+          pie.className = "pie-foto";
+          pie.textContent = foto.pie;
+          slide.appendChild(pie);
+        }
+        pista.appendChild(slide);
+
+        const punto = document.createElement("button");
+        punto.setAttribute("aria-label", `Ir a la foto ${i + 1}`);
+        punto.addEventListener("click", () => { ir(i); reiniciarAuto(); });
+        puntos.appendChild(punto);
+      });
+
+      const slides = [...pista.children];
+
+      function ir(i) {
+        actual = (i + total) % total;
+        pista.style.transform = `translateX(-${actual * 100}%)`;
+        slides.forEach((s, j) => s.classList.toggle("activa", j === actual));
+        [...puntos.children].forEach((p, j) => p.classList.toggle("activo", j === actual));
+      }
+
+      document.getElementById("prev").addEventListener("click", () => { ir(actual - 1); reiniciarAuto(); });
+      document.getElementById("next").addEventListener("click", () => { ir(actual + 1); reiniciarAuto(); });
+
+      // Deslizar con el dedo
+      let inicioX = 0, deltaX = 0, tocando = false;
+      pista.addEventListener("touchstart", e => {
+        inicioX = e.touches[0].clientX; deltaX = 0; tocando = true;
+        pista.style.transition = "none";
+        detenerAuto();
+      }, { passive: true });
+      pista.addEventListener("touchmove", e => {
+        if (!tocando) return;
+        deltaX = e.touches[0].clientX - inicioX;
+        pista.style.transform = `translateX(${-actual * caja.offsetWidth + deltaX}px)`;
+      }, { passive: true });
+      pista.addEventListener("touchend", () => {
+        tocando = false;
+        pista.style.transition = "";
+        if (Math.abs(deltaX) > 50) ir(actual + (deltaX < 0 ? 1 : -1));
+        else ir(actual);
+        reiniciarAuto();
+      });
+
+      // Cambio automático con barrita de tiempo
+      function detenerAuto() {
+        clearTimeout(autoplay);
+        tiempo.classList.remove("corre");
+      }
+      function reiniciarAuto() {
+        detenerAuto();
+        if (total <= 1) return;
+        void tiempo.offsetWidth;
+        tiempo.style.animationDuration = segundosPorFoto + "s";
+        tiempo.classList.add("corre");
+        autoplay = setTimeout(() => { ir(actual + 1); reiniciarAuto(); }, segundosPorFoto * 1000);
+      }
+
+      if (total <= 1) {
+        document.getElementById("prev").style.display = "none";
+        document.getElementById("next").style.display = "none";
+      }
+      ir(0);
+      reiniciarAuto();
+    })();
+
+    /* ---------- Calendario de diciembre ---------- */
+    (function () {
+      const grid = document.getElementById("calGrid");
+      ["L", "M", "M", "J", "V", "S", "D"].forEach(d => {
+        const c = document.createElement("div");
+        c.className = "dsem"; c.textContent = d; grid.appendChild(c);
+      });
+      const anio = 2026, mes = 11, diaEvento = 21;        // mes 11 = diciembre
+      const primerDia = (new Date(anio, mes, 1).getDay() + 6) % 7;   // lunes = 0
+      const diasMes = new Date(anio, mes + 1, 0).getDate();
+      for (let i = 0; i < primerDia; i++) grid.appendChild(document.createElement("div"));
+      for (let d = 1; d <= diasMes; d++) {
+        const c = document.createElement("div");
+        c.className = "d" + (d === diaEvento ? " evento" : "");
+        c.textContent = d;
+        c.style.animationDelay = (0.2 + d * 0.025) + "s";
+        grid.appendChild(c);
+      }
+    })();
+
+    /* ---------- Animaciones al hacer scroll ---------- */
+    const observador = new IntersectionObserver(entradas => {
+      entradas.forEach(en => {
+        if (!en.isIntersecting) return;
+        const retraso = parseInt(en.target.dataset.retraso || 0, 10);
+        setTimeout(() => en.target.classList.add("visible"), retraso);
+        observador.unobserve(en.target);
+      });
+    }, { threshold: 0.18 });
+    document.querySelectorAll("[data-anim]").forEach(el => observador.observe(el));
+
+    /* ---------- Barra de progreso y parallax ---------- */
+    (function () {
+      const barra = document.getElementById("progresoScroll");
+      const capas = document.querySelectorAll("[data-parallax]");
+      let pendiente = false;
+      function alMover() {
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        barra.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+        if (!reducirMovimiento) {
+          capas.forEach(c => { c.style.transform = `translateY(${y * parseFloat(c.dataset.parallax)}px)`; });
+        }
+        pendiente = false;
+      }
+      window.addEventListener("scroll", () => {
+        if (!pendiente) { pendiente = true; requestAnimationFrame(alMover); }
+      }, { passive: true });
+      alMover();
+    })();
+  </script>
+</body>
+</html>
